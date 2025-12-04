@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>School Management</title>
+  <link rel="stylesheet" href="ro.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">🏫</div>
+        <div>
+          <h1>EduManage</h1>
+          <p class="subtitle">School Management</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" data-view="students">Students</button>
+        <button class="nav-item" data-view="teachers">Teachers</button>
+        <button class="nav-item" data-view="classes">Classes</button>
+        <button class="nav-item" data-view="attendance">Attendance</button>
+        <button class="nav-item" data-view="announcements">Announcements</button>
+        <div class="spacer"></div>
+        <button class="nav-item" data-view="settings">Settings</button>
+        <button class="nav-item danger" id="logout">Logout</button>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="search">
+          <input id="globalSearch" type="text" placeholder="Search students, teachers, classes..." />
+        </div>
+        <div class="user">
+          <span id="userName">Admin</span>
+          <img class="avatar" src="https://api.dicebear.com/9.x/initials/svg?seed=Admin" alt="avatar" />
+        </div>
+      </header>
+
+      <!-- Views -->
+      <section id="view-dashboard" class="view active">
+        <h2>Dashboard</h2>
+        <div class="grid">
+          <div class="card kpi">
+            <h3>Total students</h3>
+            <p class="kpi-value" id="kpi-students">0</p>
+          </div>
+          <div class="card kpi">
+            <h3>Total teachers</h3>
+            <p class="kpi-value" id="kpi-teachers">0</p>
+          </div>
+          <div class="card kpi">
+            <h3>Total classes</h3>
+            <p class="kpi-value" id="kpi-classes">0</p>
+          </div>
+          <div class="card kpi">
+            <h3>Attendance today</h3>
+            <p class="kpi-value" id="kpi-attendance">0%</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Recent announcements</h3>
+            <ul id="recentAnnouncements" class="list"></ul>
+          </div>
+          <div class="card">
+            <h3>Upcoming classes</h3>
+            <ul id="upcomingClasses" class="list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-students" class="view">
+        <div class="view-header">
+          <h2>Students</h2>
+          <button class="btn primary" id="addStudentBtn">Add student</button>
+        </div>
+
+        <div class="table-tools">
+          <input id="studentSearch" type="text" placeholder="Filter by name or roll no." />
+          <select id="studentClassFilter">
+            <option value="">All classes</option>
+          </select>
+        </div>
+
+        <table class="table" id="studentsTable">
+          <thead>
+            <tr>
+              <th>Roll no.</th>
+              <th>Name</th>
+              <th>Class</th>
+              <th>Guardian</th>
+              <th>Contact</th>
+              <th width="120">Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="view-teachers" class="view">
+        <div class="view-header">
+          <h2>Teachers</h2>
+          <button class="btn primary" id="addTeacherBtn">Add teacher</button>
+        </div>
+
+        <div class="table-tools">
+          <input id="teacherSearch" type="text" placeholder="Filter by name or subject" />
+        </div>
+
+        <table class="table" id="teachersTable">
+          <thead>
+            <tr>
+              <th>Emp ID</th>
+              <th>Name</th>
+              <th>Subject</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th width="120">Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="view-classes" class="view">
+        <div class="view-header">
+          <h2>Classes</h2>
+          <button class="btn primary" id="addClassBtn">Add class</button>
+        </div>
+
+        <div class="table-tools">
+          <input id="classSearch" type="text" placeholder="Filter by name or room" />
+        </div>
+
+        <table class="table" id="classesTable">
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Room</th>
+              <th>Teacher</th>
+              <th>Schedule</th>
+              <th width="120">Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="view-attendance" class="view">
+        <div class="view-header">
+          <h2>Attendance</h2>
+          <button class="btn primary" id="markAttendanceBtn">Mark attendance</button>
+        </div>
+
+        <div class="table-tools">
+          <select id="attendanceClassFilter">
+            <option value="">Select class</option>
+          </select>
+          <input id="attendanceDate" type="date" />
+        </div>
+
+        <table class="table" id="attendanceTable">
+          <thead>
+            <tr>
+              <th>Roll no.</th>
+              <th>Name</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="view-announcements" class="view">
+        <div class="view-header">
+          <h2>Announcements</h2>
+          <button class="btn primary" id="addAnnouncementBtn">New announcement</button>
+        </div>
+        <ul id="announcementsList" class="list"></ul>
+      </section>
+
+      <section id="view-settings" class="view">
+        <h2>Settings</h2>
+        <div class="card">
+          <h3>School info</h3>
+          <div class="form-row">
+            <label>School name</label>
+            <input id="schoolName" type="text" placeholder="Your School Name" />
+          </div>
+          <div class="form-row">
+            <label>Address</label>
+            <input id="schoolAddress" type="text" placeholder="Address" />
+          </div>
+          <button class="btn" id="saveSchoolInfo">Save</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button id="modalClose" class="icon-btn">✖</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="modalCancel" class="btn">Cancel</button>
+        <button id="modalConfirm" class="btn primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login screen -->
+  <div id="loginScreen" class="login-screen hidden">
+    <div class="login-card">
+      <h2>Welcome to EduManage</h2>
+      <p>Sign in to continue</p>
+      <div class="form-row">
+        <label>Email</label>
+        <input id="loginEmail" type="email" placeholder="admin@example.com" />
+      </div>
+      <div class="form-row">
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="••••••••" />
+      </div>
+      <button id="loginBtn" class="btn primary">Login</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
